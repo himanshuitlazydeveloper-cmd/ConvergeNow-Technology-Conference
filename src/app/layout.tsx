@@ -50,6 +50,8 @@ export const viewport: Viewport = {
   maximumScale: 5,
 }
 
+import { Providers } from '@/components/providers/Providers'
+
 export default function RootLayout({
   children,
 }: {
@@ -64,7 +66,7 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
       </head>
       <body className="min-h-screen bg-background font-sans antialiased">
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   )

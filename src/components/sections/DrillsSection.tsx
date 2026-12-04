@@ -7,7 +7,7 @@ import { drills } from '@/lib/drills'
 import { CompletionForm } from '@/components/forms/CompletionForm'
 import { Dashboard } from '@/components/dashboard/Dashboard'
 import { CheckCircle2, Clock, Database } from 'lucide-react'
-import { useToast } from '@/hooks/useToast'
+import { useToast } from '@/components/providers/Providers'
 
 export function DrillsSection() {
   const { addToast } = useToast()

@@ -5,7 +5,7 @@ import { Analytics, DrillKey } from '@/types'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Loader2, RefreshCw, Database, Clock, TrendingUp, BarChart2 } from 'lucide-react'
-import { useToast } from '@/hooks/useToast'
+import { useToast } from '@/components/providers/Providers'
 import {
   BarChart,
   Bar,

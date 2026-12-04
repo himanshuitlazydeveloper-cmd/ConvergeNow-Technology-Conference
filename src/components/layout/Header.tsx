@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useTheme } from '@/hooks/useTheme'
+import { useTheme } from '@/components/providers/Providers'
 import { Menu, X, Sun, Moon, Code2 } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
