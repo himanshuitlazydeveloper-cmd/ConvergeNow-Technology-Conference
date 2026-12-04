@@ -1,0 +1,17 @@
+{
+  "name": "Grid Practice Log",
+  "short_name": "Grid Practice",
+  "description": "Master CSS Grid Through Practice",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
