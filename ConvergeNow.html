@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConvergeNow — Technology Conference | 15–16 December 2026, Mumbai</title>
+<meta name="description" content="ConvergeNow is a two-day technology conference in Mumbai covering AI, cloud, cybersecurity and product innovation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root{--navy:#070b1a;--ink:#04060f;--purple:#8b5cf6;--cyan:#22d3ee;--blue:#3b82f6;--text:#e6eaf7;--muted:#9aa4c2}
+  body{font-family:'DM Sans',sans-serif;color:var(--text);background:radial-gradient(1100px 600px at 80% -10%,rgba(139,92,246,.22),transparent 60%),radial-gradient(900px 500px at -10% 20%,rgba(34,211,238,.12),transparent 60%),linear-gradient(180deg,var(--navy),var(--ink));background-attachment:fixed;overflow-x:hidden}
+  h1,h2,h3,.font-display{font-family:'Sora',sans-serif}
+  section{scroll-margin-top:80px}
+  .grad-text{background:linear-gradient(90deg,var(--purple),var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .grad-bg{background:linear-gradient(90deg,var(--purple),var(--blue),var(--cyan))}
+  .glass{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:1rem}
+  .lift{transition:transform .25s,border-color .25s,box-shadow .25s}
+  .lift:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.5);box-shadow:0 14px 40px -18px rgba(139,92,246,.6)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:.75rem;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(90deg,var(--purple),var(--blue));color:#fff;box-shadow:0 10px 30px -12px var(--purple)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.25);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:.4rem}
+  .field{width:100%;background:rgba(4,6,15,.7);border:1px solid rgba(255,255,255,.18);border-radius:.6rem;padding:.65rem .8rem;color:var(--text)}
+  .field option{background:#0b1022}
+  .tag{font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+  .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:100;background:#fff;color:#000;padding:.5rem 1rem;border-radius:.5rem}
+  .ticket-sel{border-color:var(--cyan)!important;box-shadow:0 0 0 2px rgba(34,211,238,.35)}
+  dialog#authDialog{margin:auto;background:#0b1022;color:var(--text);border:1px solid rgba(255,255,255,.15);border-radius:1rem;padding:0;width:calc(100% - 2rem);max-width:26rem}
+  dialog#authDialog::backdrop{background:rgba(2,4,12,.78);backdrop-filter:blur(4px)}
+  .tab{padding:.55rem;border-radius:.6rem;font-weight:700;border:1px solid rgba(255,255,255,.18);color:var(--muted)}
+  .tab[aria-pressed="true"]{background:linear-gradient(90deg,var(--purple),var(--blue));color:#fff;border-color:transparent}
+  .field[aria-invalid="true"]{border-color:#f87171}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+
+<!-- ================= NAVIGATION ================= -->
+<header class="fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-[#070b1a]/80 backdrop-blur">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between" aria-label="Main navigation">
+    <a href="#home" class="font-display font-extrabold text-xl"><span class="grad-text">Converge</span>Now</a>
+    <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--muted)]" id="navLinks">
+      <li><a class="hover:text-white" href="#home">Home</a></li>
+      <li><a class="hover:text-white" href="#speakers">Speakers</a></li>
+      <li><a class="hover:text-white" href="#tracks">Tracks</a></li>
+      <li><a class="hover:text-white" href="#agenda">Agenda</a></li>
+      <li><a class="hover:text-white" href="#tickets">Tickets</a></li>
+      <li><a class="hover:text-white" href="#sponsors">Sponsors</a></li>
+    </ul>
+    <div id="authDesktop" class="hidden md:flex items-center gap-3"></div>
+    <a href="#tickets" class="btn btn-primary !py-2 hidden lg:inline-flex">Get Your Pass</a>
+    <button id="menuBtn" class="md:hidden p-2 rounded-lg border border-white/20" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <i data-lucide="menu" id="menuIcon"></i>
+    </button>
+  </nav>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#070b1a]">
+    <ul class="px-4 py-3 flex flex-col text-[var(--muted)] font-medium">
+      <li><a class="block py-3" href="#home">Home</a></li>
+      <li><a class="block py-3" href="#speakers">Speakers</a></li>
+      <li><a class="block py-3" href="#tracks">Tracks</a></li>
+      <li><a class="block py-3" href="#agenda">Agenda</a></li>
+      <li><a class="block py-3" href="#tickets">Tickets</a></li>
+      <li><a class="block py-3" href="#sponsors">Sponsors</a></li>
+      <li id="authMobile" class="py-3 flex items-center gap-3"></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= SECTION 1: HERO ================= -->
+<section id="home" class="min-h-screen flex items-center pt-24 pb-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full">
+    <p class="inline-flex items-center gap-2 tag text-[var(--cyan)] mb-6"><i data-lucide="map-pin" class="w-4 h-4"></i> Mumbai, India &nbsp;|&nbsp; 15–16 December 2026</p>
+    <h1 class="text-5xl sm:text-7xl lg:text-8xl font-extrabold leading-[1.02] tracking-tight"><span class="grad-text">Converge</span>Now</h1>
+    <p class="mt-4 text-2xl sm:text-3xl font-display font-semibold">Where Technology Meets Tomorrow.</p>
+    <p class="mt-5 max-w-2xl text-lg text-[var(--muted)]">Two days of keynotes, hands-on sessions and conversations with the people building AI, cloud, security and product technology. Meet engineers, founders and researchers shaping what comes next.</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="#agenda" class="btn btn-primary"><i data-lucide="calendar-days" class="w-5 h-5"></i> Explore Agenda</a>
+      <a href="#tickets" class="btn btn-ghost"><i data-lucide="ticket" class="w-5 h-5"></i> Get Your Pass</a>
+    </div>
+    <!-- Countdown -->
+    <div class="mt-12 glass p-5 sm:p-6 max-w-2xl" role="timer" aria-label="Countdown to the conference">
+      <p class="text-sm text-[var(--muted)] mb-3">Conference starts 15 December 2026, 9:00 AM IST</p>
+      <div id="countdown" class="grid grid-cols-4 gap-3 text-center"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 2: SPEAKERS ================= -->
+<section id="speakers" class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="text-3xl sm:text-4xl font-bold">Featured Speakers</h2>
+    <p class="mt-3 text-[var(--muted)] max-w-2xl">Learn from practitioners who ship real systems at scale.</p>
+    <div id="speakerGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </div>
+</section>
+
+<!-- ================= SECTION 3: TRACKS ================= -->
+<section id="tracks" class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="text-3xl sm:text-4xl font-bold">Conference Tracks</h2>
+    <p class="mt-3 text-[var(--muted)] max-w-2xl">Four focused tracks. Choose one, or move between them.</p>
+    <div id="trackGrid" class="mt-10 grid md:grid-cols-2 gap-6"></div>
+  </div>
+</section>
+
+<!-- ================= SECTION 4: AGENDA ================= -->
+<section id="agenda" class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="text-3xl sm:text-4xl font-bold">Conference Agenda</h2>
+    <p class="mt-3 text-[var(--muted)]">15 and 16 December 2026. All times are IST.</p>
+    <form class="glass mt-8 p-5 grid sm:grid-cols-3 gap-4 items-end" onsubmit="return false" aria-label="Agenda filters">
+      <div><label for="trackFilter" class="block text-sm font-medium mb-1">Filter by track</label>
+        <select id="trackFilter" class="field"></select></div>
+      <div><label for="dayFilter" class="block text-sm font-medium mb-1">Filter by day</label>
+        <select id="dayFilter" class="field">
+          <option value="all">All Days</option>
+          <option value="1">Day 1 — 15 December</option>
+          <option value="2">Day 2 — 16 December</option>
+        </select></div>
+      <button type="button" id="clearFilters" class="btn btn-ghost">Clear filters</button>
+    </form>
+    <p id="agendaCount" class="mt-4 text-sm text-[var(--muted)]" aria-live="polite"></p>
+    <div id="agendaList" class="mt-4 grid gap-4"></div>
+    <div id="agendaEmpty" class="hidden glass p-8 text-center mt-4">
+      <i data-lucide="search-x" class="w-10 h-10 mx-auto text-[var(--cyan)]"></i>
+      <p class="mt-3 font-display font-semibold text-lg">No sessions match these filters</p>
+      <p class="text-[var(--muted)]">Try a different track or day, or clear the filters to see the full agenda.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 5: TICKETS ================= -->
+<section id="tickets" class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="text-3xl sm:text-4xl font-bold">Get Your Pass</h2>
+    <p class="mt-3 text-[var(--muted)] max-w-2xl">Book 3 or more passes together and save up to 15%.</p>
+    <div id="ticketGrid" class="mt-10 grid md:grid-cols-3 gap-6"></div>
+
+    <!-- Pass selector + dynamic pricing -->
+    <div class="mt-10 grid lg:grid-cols-2 gap-6">
+      <form id="passForm" class="glass p-6" novalidate onsubmit="return false">
+        <h3 class="text-xl font-bold">Pass selector</h3>
+        <div class="mt-5"><label for="ticketSelect" class="block text-sm font-medium mb-1">Ticket type</label>
+          <select id="ticketSelect" class="field" aria-describedby="ticketError"></select></div>
+        <div class="mt-4"><label for="qtyMain" class="block text-sm font-medium mb-1">Quantity (1–10)</label>
+          <div class="flex gap-2">
+            <button type="button" id="qtyMinus" class="btn btn-ghost !px-4" aria-label="Decrease quantity">−</button>
+            <input id="qtyMain" class="field qty text-center" type="number" inputmode="numeric" min="1" max="10" step="1" value="1" aria-describedby="qtyError">
+            <button type="button" id="qtyPlus" class="btn btn-ghost !px-4" aria-label="Increase quantity">+</button>
+          </div></div>
+        <p id="ticketError" class="text-red-400 text-sm mt-3" role="alert"></p>
+        <p id="qtyError" class="text-red-400 text-sm mt-1" role="alert"></p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <button type="button" id="confirmBtn" class="btn btn-primary"><i data-lucide="check-circle" class="w-5 h-5"></i> Confirm Booking</button>
+          <button type="button" id="resetBtn" class="btn btn-ghost"><i data-lucide="rotate-ccw" class="w-5 h-5"></i> Reset selection</button>
+        </div>
+      </form>
+
+      <div class="glass p-6" aria-live="polite">
+        <h3 class="text-xl font-bold">Price summary</h3>
+        <dl class="mt-5 text-sm divide-y divide-white/10" id="summary"></dl>
+        <div id="confirmBox" class="hidden mt-5 rounded-xl p-4 border border-[var(--cyan)]/50 bg-cyan-400/10" role="status" tabindex="-1"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 6: SPONSORS ================= -->
+<section id="sponsors" class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <h2 class="text-3xl sm:text-4xl font-bold">Sponsors</h2>
+    <p class="mt-3 text-[var(--muted)]">Fictional companies backing ConvergeNow 2026.</p>
+    <div id="sponsorWrap" class="mt-10 space-y-10"></div>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-white/10 py-8 text-center text-sm text-[var(--muted)] px-4">
+  <p>© 2026 ConvergeNow. A fictional event created for a university project. No real tickets are sold.</p>
+  <p class="mt-2"><a href="#home" class="underline hover:text-white">Back to top</a></p>
+</footer>
+
+<!-- ================= LOGIN / SIGN UP DIALOG ================= -->
+<dialog id="authDialog" aria-labelledby="authTitle">
+  <div class="p-6">
+    <div class="flex items-start justify-between gap-4">
+      <h2 id="authTitle" class="text-2xl font-bold">Log in</h2>
+      <button type="button" id="authClose" class="p-2 rounded-lg border border-white/20" aria-label="Close dialog"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <p id="authNote" class="text-sm text-[var(--cyan)] mt-2" role="status"></p>
+    <div class="grid grid-cols-2 gap-2 mt-4">
+      <button type="button" id="tabLogin" class="tab" aria-pressed="true">Log in</button>
+      <button type="button" id="tabSignup" class="tab" aria-pressed="false">Sign up</button>
+    </div>
+    <form id="authForm" class="mt-4 space-y-4" novalidate>
+      <div id="authNameWrap" class="hidden"><label for="authName" class="block text-sm font-medium mb-1">Full name</label>
+        <input id="authName" class="field" type="text" autocomplete="name" maxlength="40"><p id="authNameErr" class="text-red-400 text-sm mt-1" role="alert"></p></div>
+      <div><label for="authEmail" class="block text-sm font-medium mb-1">Email</label>
+        <input id="authEmail" class="field" type="email" autocomplete="email"><p id="authEmailErr" class="text-red-400 text-sm mt-1" role="alert"></p></div>
+      <div><label for="authPw" class="block text-sm font-medium mb-1">Password</label>
+        <div class="flex gap-2"><input id="authPw" class="field" type="password" autocomplete="current-password">
+          <button type="button" id="authToggle" class="btn btn-ghost !px-3 !py-2 text-sm" aria-label="Show password" aria-pressed="false">Show</button></div>
+        <p id="authPwErr" class="text-red-400 text-sm mt-1" role="alert"></p></div>
+      <div id="authPw2Wrap" class="hidden"><label for="authPw2" class="block text-sm font-medium mb-1">Confirm password</label>
+        <input id="authPw2" class="field" type="password" autocomplete="new-password"><p id="authPw2Err" class="text-red-400 text-sm mt-1" role="alert"></p></div>
+      <p id="authMsg" class="text-red-400 text-sm" role="alert"></p>
+      <button type="submit" id="authSubmit" class="btn btn-primary w-full">Log in</button>
+    </form>
+    <p class="text-xs text-[var(--muted)] mt-4">Demo only: accounts are saved in this browser (localStorage). Do not use a real password.</p>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+/* ============================== DATA ============================== */
+const EVENT_START = new Date("2026-12-15T09:00:00+05:30"); // Day 1, 9:00 AM IST
+
+const SPEAKERS = [
+  {name:"Dr. Aisha Mehta", role:"AI Research Director", company:"NovaMind Labs", bio:"Leads applied research on large language models and has published over 40 papers on trustworthy machine learning.", g:"from-purple-500 to-blue-500"},
+  {name:"Rahul Verma", role:"Cloud Solutions Architect", company:"Stratus Cloud", bio:"Designs multi-region platforms for fintech and e-commerce teams, with a focus on reliability and cost control.", g:"from-blue-500 to-cyan-400"},
+  {name:"Priya Kapoor", role:"Cybersecurity Specialist", company:"ShieldGrid", bio:"Advises enterprises on zero trust adoption and data protection, and runs red-team exercises for banks.", g:"from-cyan-400 to-purple-500"},
+  {name:"Arjun Desai", role:"Product Innovation Lead", company:"Lumen Labs", bio:"Has launched five products from idea to market and mentors early-stage founders across India.", g:"from-purple-500 to-cyan-400"}
+];
+
+const TRACKS = [
+  {id:"ai", name:"Artificial Intelligence & Machine Learning", icon:"brain-circuit", desc:"Practical ML systems, generative AI and responsible deployment."},
+  {id:"cloud", name:"Cloud Computing & DevOps", icon:"cloud", desc:"Platform engineering, containers, automation and cloud economics."},
+  {id:"sec", name:"Cybersecurity & Data Privacy", icon:"shield-check", desc:"Zero trust, threat defence and privacy compliance for modern teams."},
+  {id:"product", name:"Product Innovation & Startups", icon:"rocket", desc:"Turning ideas into products, from first prototype to funding."}
+];
+const trackName = id => TRACKS.find(t => t.id === id).name;
+
+const SESSIONS = [
+  {title:"Keynote: The Next Decade of Applied AI", speaker:"Dr. Aisha Mehta", track:"ai", day:1, start:"09:00", end:"09:45", desc:"Where AI is delivering value today and which problems remain open."},
+  {title:"Building Reliable ML Pipelines", speaker:"Sana Iyer", track:"ai", day:1, start:"10:00", end:"10:45", desc:"Data validation, monitoring and rollback patterns for production models."},
+  {title:"Platform Engineering at Scale", speaker:"Rahul Verma", track:"cloud", day:1, start:"11:00", end:"11:45", desc:"How internal platforms help teams ship faster without losing control."},
+  {title:"Zero Trust in Practice", speaker:"Priya Kapoor", track:"sec", day:1, start:"12:00", end:"12:45", desc:"A step-by-step path to adopting zero trust in an existing network."},
+  {title:"From Idea to MVP in 90 Days", speaker:"Arjun Desai", track:"product", day:1, start:"14:00", end:"14:45", desc:"A lean plan for validating demand and building a first release."},
+  {title:"Multi-Cloud Cost Control", speaker:"Rahul Verma", track:"cloud", day:1, start:"15:00", end:"15:45", desc:"Tagging, budgets and right-sizing to cut cloud bills without risk."},
+  {title:"Responsible AI Panel", speaker:"Dr. Aisha Mehta", track:"ai", day:1, start:"16:00", end:"16:45", desc:"Bias, transparency and governance, discussed with industry leaders."},
+  {title:"Keynote: Security by Design", speaker:"Priya Kapoor", track:"sec", day:2, start:"09:00", end:"09:45", desc:"Building security into products from the first line of code."},
+  {title:"Kubernetes Without the Pain", speaker:"Rahul Verma", track:"cloud", day:2, start:"10:00", end:"10:45", desc:"Simple defaults, sane tooling and common mistakes to avoid."},
+  {title:"Generative AI for Product Teams", speaker:"Arjun Desai", track:"product", day:2, start:"11:00", end:"11:45", desc:"Where generative AI fits into discovery, design and delivery."},
+  {title:"Data Privacy and Compliance in India", speaker:"Priya Kapoor", track:"sec", day:2, start:"12:00", end:"12:45", desc:"What the latest data protection rules mean for your engineering team."},
+  {title:"Funding Your Startup", speaker:"Arjun Desai", track:"product", day:2, start:"14:00", end:"14:45", desc:"What investors look for at seed stage and how to prepare."},
+  {title:"Running LLMs on the Edge", speaker:"Sana Iyer", track:"ai", day:2, start:"15:00", end:"15:45", desc:"Model compression and on-device inference for low-latency apps."},
+  {title:"Closing Panel: What Converges Next", speaker:"Arjun Desai", track:"product", day:2, start:"16:00", end:"16:45", desc:"Speakers from every track share what they expect to change by 2030."}
+].map((s,i) => ({...s, id:i+1}));
+
+const TICKETS = [
+  {id:"standard", name:"Standard Pass", price:2999, perks:["Access to all keynotes","Access to all track sessions","Conference kit and lunch","Digital session recordings"]},
+  {id:"vip", name:"VIP Pass", price:5999, perks:["Everything in Standard","Front-row seating","Speaker networking lounge","Priority workshop entry"]},
+  {id:"premium", name:"Premium Pass", price:9999, perks:["Everything in VIP","Private speaker dinner","1:1 mentoring session","Lifetime access to recordings"]}
+];
+
+const SPONSORS = {
+  "Platinum Sponsors":["Nimbus Systems","Quantora"],
+  "Gold Sponsors":["Helix Data","Vertex Labs","Pulsar Cloud"],
+  "Silver Sponsors":["Zenith Apps","Orbit Secure","Kite Analytics"]
+};
+
+/* ============================== HELPERS ============================== */
+const $ = id => document.getElementById(id);
+const refreshIcons = () => { if (window.lucide) lucide.createIcons(); };
+// Indian numbering format; paise in -> rupees string out (e.g. 1,23,456 or 449.85)
+const inr = paise => "₹" + new Intl.NumberFormat("en-IN", {minimumFractionDigits: paise % 100 ? 2 : 0, maximumFractionDigits:2}).format(paise / 100);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ============================== MOBILE MENU ============================== */
+const menuBtn = $("menuBtn"), mobileMenu = $("mobileMenu");
+function setMenu(open){
+  mobileMenu.classList.toggle("hidden", !open);
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  menuBtn.innerHTML = `<i data-lucide="${open ? "x" : "menu"}"></i>`; refreshIcons();
+}
+menuBtn.addEventListener("click", () => setMenu(mobileMenu.classList.contains("hidden")));
+mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+/* ============================== COUNTDOWN ============================== */
+function tickCountdown(){
+  const box = $("countdown"), diff = EVENT_START - new Date();
+  if (diff <= 0){ // event date has passed: never show negative numbers
+    box.className = "text-center font-display text-2xl font-bold grad-text";
+    box.textContent = "The conference has started";
+    clearInterval(timer); return;
+  }
+  const d = Math.floor(diff / 864e5), h = Math.floor(diff % 864e5 / 36e5),
+        m = Math.floor(diff % 36e5 / 6e4), s = Math.floor(diff % 6e4 / 1e3);
+  box.innerHTML = [["Days",d],["Hours",h],["Minutes",m],["Seconds",s]].map(([l,v]) =>
+    `<div class="rounded-xl bg-white/5 border border-white/10 py-3"><div class="font-display text-3xl sm:text-4xl font-bold">${String(v).padStart(2,"0")}</div><div class="text-xs text-[var(--muted)]">${l}</div></div>`).join("");
+}
+const timer = setInterval(tickCountdown, 1000); tickCountdown();
+
+/* ============================== SPEAKERS ============================== */
+$("speakerGrid").innerHTML = SPEAKERS.map(s => {
+  const initials = s.name.replace("Dr. ","").split(" ").map(w => w[0]).join("");
+  return `<article class="glass lift p-6 text-center">
+    <div class="mx-auto w-24 h-24 rounded-full bg-gradient-to-br ${s.g} grid place-items-center font-display text-3xl font-bold" role="img" aria-label="Avatar of ${esc(s.name)}">${initials}</div>
+    <h3 class="mt-4 text-lg font-bold">${esc(s.name)}</h3>
+    <p class="text-[var(--cyan)] text-sm font-medium">${esc(s.role)}</p>
+    <p class="text-sm text-[var(--muted)]">${esc(s.company)}</p>
+    <p class="mt-3 text-sm text-[var(--muted)]">${esc(s.bio)}</p></article>`;
+}).join("");
+
+/* ============================== TRACKS ============================== */
+$("trackGrid").innerHTML = TRACKS.map(t => {
+  const list = SESSIONS.filter(s => s.track === t.id);
+  return `<article class="glass lift p-6">
+    <div class="flex items-start gap-4">
+      <div class="shrink-0 w-12 h-12 rounded-xl grad-bg grid place-items-center"><i data-lucide="${t.icon}" class="w-6 h-6 text-white"></i></div>
+      <div><h3 class="text-xl font-bold">${esc(t.name)}</h3><p class="text-sm text-[var(--muted)] mt-1">${esc(t.desc)}</p></div></div>
+    <ul class="mt-4 space-y-1 text-sm">${list.map(s => `<li class="flex gap-2"><i data-lucide="chevron-right" class="w-4 h-4 mt-0.5 shrink-0 text-[var(--cyan)]"></i><span>${esc(s.title)} <span class="text-[var(--muted)]">(Day ${s.day})</span></span></li>`).join("")}</ul>
+    <button type="button" class="btn btn-ghost mt-5 !py-2" data-track="${t.id}">View ${list.length} sessions in agenda</button></article>`;
+}).join("");
+// Track card button: set agenda track filter, then jump to the agenda
+$("trackGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-track]"); if (!b) return;
+  $("trackFilter").value = b.dataset.track; $("dayFilter").value = "all"; renderAgenda();
+  $("agenda").scrollIntoView({behavior:"smooth"});
+});
+
+/* ============================== AGENDA + FILTERS ============================== */
+$("trackFilter").innerHTML = `<option value="all">All Tracks</option>` + TRACKS.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join("");
+
+function renderAgenda(){
+  const tr = $("trackFilter").value, dy = $("dayFilter").value;
+  // Both filters combine with AND, so they work independently and together
+  const list = SESSIONS.filter(s => (tr === "all" || s.track === tr) && (dy === "all" || String(s.day) === dy));
+  $("agendaList").innerHTML = list.map(s => `<article class="glass lift p-5 grid sm:grid-cols-[170px_1fr] gap-3 sm:gap-6">
+    <div><p class="font-display font-bold">${s.start} – ${s.end}</p><p class="text-sm text-[var(--muted)]">Day ${s.day}, ${s.day === 1 ? "15" : "16"} Dec 2026</p></div>
+    <div><h3 class="text-lg font-bold">${esc(s.title)}</h3>
+      <p class="text-sm text-[var(--cyan)] mt-1">${esc(s.speaker)}</p>
+      <p class="text-sm text-[var(--muted)] mt-2">${esc(s.desc)}</p>
+      <span class="tag inline-block mt-3 text-[var(--muted)]">${esc(trackName(s.track))}</span></div></article>`).join("");
+  $("agendaEmpty").classList.toggle("hidden", list.length > 0);
+  $("agendaCount").textContent = `Showing ${list.length} of ${SESSIONS.length} sessions`;
+}
+$("trackFilter").addEventListener("change", renderAgenda);
+$("dayFilter").addEventListener("change", renderAgenda);
+$("clearFilters").addEventListener("click", () => { $("trackFilter").value = "all"; $("dayFilter").value = "all"; renderAgenda(); });
+
+/* ============================== TICKETS ============================== */
+const state = {ticketId:"", qtyRaw:"1"};
+const MIN_QTY = 1, MAX_QTY = 10;
+
+// Discount tiers: 1-2 none, 3-4 5%, 5-7 10%, 8-10 15%
+function discountPct(q){ return q >= 8 ? 15 : q >= 5 ? 10 : q >= 3 ? 5 : 0; }
+
+// Returns {ok, qty, error}. Rejects blanks, decimals, negatives, text and out-of-range values.
+function validateQty(raw){
+  const v = String(raw).trim();
+  if (v === "") return {ok:false, error:"Enter a quantity between 1 and 10."};
+  if (!/^-?\d+$/.test(v)) return {ok:false, error:"Quantity must be a whole number (no decimals or letters)."};
+  const n = Number(v);
+  if (n < MIN_QTY || n > MAX_QTY) return {ok:false, error:`Quantity must be between ${MIN_QTY} and ${MAX_QTY}.`};
+  return {ok:true, qty:n};
+}
+
+// All maths in paise (integers) to avoid floating point errors
+function calcPricing(ticket, qty){
+  const unit = ticket.price * 100, pct = discountPct(qty);
+  const subtotal = unit * qty, discount = Math.round(subtotal * pct / 100);
+  return {unit, qty, pct, subtotal, discount, total: subtotal - discount};
+}
+
+$("ticketGrid").innerHTML = TICKETS.map((t,i) => `<article class="glass lift p-6 flex flex-col ${i === 1 ? "border-[var(--purple)]" : ""}" data-card="${t.id}">
+  ${i === 1 ? '<span class="tag grad-bg text-white self-start mb-2">Most popular</span>' : ""}
+  <h3 class="text-xl font-bold">${t.name}</h3>
+  <p class="font-display text-4xl font-extrabold mt-2">${inr(t.price * 100)}</p><p class="text-xs text-[var(--muted)]">per pass</p>
+  <ul class="mt-4 space-y-2 text-sm flex-1">${t.perks.map(p => `<li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0 text-[var(--cyan)]"></i>${p}</li>`).join("")}</ul>
+  <label for="qty-${t.id}" class="text-sm font-medium mt-5 mb-1">Number of passes</label>
+  <input id="qty-${t.id}" class="field qty" type="number" min="1" max="10" step="1" value="1">
+  <button type="button" class="btn btn-primary mt-4" data-select="${t.id}">Select Pass</button></article>`).join("");
+$("ticketSelect").innerHTML = `<option value="">Choose a ticket…</option>` + TICKETS.map(t => `<option value="${t.id}">${t.name} (${inr(t.price * 100)})</option>`).join("");
+
+function renderSummary(){
+  const ticket = TICKETS.find(t => t.id === state.ticketId), q = validateQty(state.qtyRaw);
+  $("ticketSelect").value = state.ticketId;
+  document.querySelectorAll(".qty").forEach(i => { if (i !== document.activeElement) i.value = state.qtyRaw; i.setAttribute("aria-invalid", !q.ok); });
+  document.querySelectorAll("[data-card]").forEach(c => c.classList.toggle("ticket-sel", c.dataset.card === state.ticketId));
+  $("qtyError").textContent = q.ok ? "" : q.error;
+  let p = ticket && q.ok ? calcPricing(ticket, q.qty) : null;
+  const row = (l, v, strong) => `<div class="flex justify-between py-2.5 ${strong ? "font-display text-lg font-bold" : ""}"><dt class="text-[var(--muted)]">${l}</dt><dd class="${strong ? "grad-text" : ""}">${v}</dd></div>`;
+  const dash = "—";
+  $("summary").innerHTML =
+    row("Selected ticket", ticket ? ticket.name : "No pass selected") +
+    row("Price per ticket", ticket ? inr(ticket.price * 100) : dash) +
+    row("Quantity", q.ok ? q.qty : dash) +
+    row("Subtotal", p ? inr(p.subtotal) : dash) +
+    row("Discount percentage", p ? p.pct + "%" : dash) +
+    row("Discount amount", p ? "− " + inr(p.discount) : dash) +
+    row("Final total", p ? inr(p.total) : dash, true);
+  $("confirmBox").classList.add("hidden"); // any change invalidates a prior confirmation
+  return p;
+}
+
+function setQty(raw){ state.qtyRaw = raw; renderSummary(); }
+function selectTicket(id){ state.ticketId = id; $("ticketError").textContent = ""; renderSummary(); }
+
+$("ticketGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-select]"); if (!b) return;
+  selectTicket(b.dataset.select);
+  $("passForm").scrollIntoView({behavior:"smooth", block:"center"});
+});
+$("ticketSelect").addEventListener("change", e => selectTicket(e.target.value));
+document.querySelectorAll(".qty").forEach(i => i.addEventListener("input", e => setQty(e.target.value)));
+$("qtyPlus").addEventListener("click", () => { const q = validateQty(state.qtyRaw); setQty(String(q.ok ? Math.min(q.qty + 1, MAX_QTY) : MIN_QTY)); });
+$("qtyMinus").addEventListener("click", () => { const q = validateQty(state.qtyRaw); setQty(String(q.ok ? Math.max(q.qty - 1, MIN_QTY) : MIN_QTY)); });
+$("resetBtn").addEventListener("click", () => { state.ticketId = ""; state.qtyRaw = "1"; $("ticketError").textContent = ""; renderSummary(); });
+
+$("confirmBtn").addEventListener("click", () => {
+  const ticket = TICKETS.find(t => t.id === state.ticketId), q = validateQty(state.qtyRaw);
+  $("ticketError").textContent = ticket ? "" : "Please select a ticket type before confirming.";
+  if (!ticket || !q.ok) return;               // validation failed: error messages already shown
+  const user = currentUser();
+  if (!user){ pendingConfirm = true; openAuth("login", "Log in or sign up to confirm your booking."); return; }
+  const p = renderSummary();
+  const box = $("confirmBox");
+  box.classList.remove("hidden");
+  box.innerHTML = `<p class="font-display font-bold text-lg flex items-center gap-2"><i data-lucide="party-popper" class="w-5 h-5 text-[var(--cyan)]"></i> Booking confirmed (demo)</p>
+    <p class="mt-2 text-sm">Booked by: <strong>${esc(user.name)}</strong><br>Ticket: <strong>${ticket.name}</strong><br>Quantity: <strong>${p.qty}</strong><br>Final price: <strong>${inr(p.total)}</strong></p>
+    <p class="mt-3 text-xs text-[var(--muted)]">This is a frontend demonstration only. No payment has been processed and no real ticket has been issued.</p>`;
+  refreshIcons(); box.focus();
+});
+
+/* ============================== SPONSORS ============================== */
+const sizes = {"Platinum Sponsors":"text-3xl py-10 md:grid-cols-2", "Gold Sponsors":"text-2xl py-8 md:grid-cols-3", "Silver Sponsors":"text-xl py-6 md:grid-cols-3"};
+$("sponsorWrap").innerHTML = Object.entries(SPONSORS).map(([tier, names]) => `<div>
+  <h3 class="text-lg font-bold mb-4 text-[var(--cyan)]">${tier}</h3>
+  <div class="grid grid-cols-1 sm:grid-cols-2 ${sizes[tier].split(" ").pop()} gap-4">${names.map(n => `<div class="glass lift ${sizes[tier].split(" ").slice(0,2).join(" ")} text-center font-display font-bold" aria-label="${n} logo">${n}</div>`).join("")}</div></div>`).join("");
+
+/* ============================== LOGIN / SIGN UP (frontend demo) ==============================
+   No server: accounts live in localStorage, passwords are stored as SHA-256 hashes.
+   This demonstrates the UI flow only and is NOT real security. */
+const USERS_KEY = "cn_users", SESSION_KEY = "cn_session";
+const store = {
+  get(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
+};
+async function hashPw(text){
+  if (window.crypto && crypto.subtle){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  return btoa(unescape(encodeURIComponent(text))); // fallback when Web Crypto is unavailable
+}
+const currentUser = () => store.get(SESSION_KEY, null);
+let authMode = "login", pendingConfirm = false;
+const authDlg = $("authDialog");
+
+function updateAuthUI(){
+  const u = currentUser();
+  const html = u
+    ? `<span class="text-sm text-[var(--muted)]">Hi, <strong class="text-white">${esc(u.name.split(" ")[0])}</strong></span><button type="button" class="btn btn-ghost !py-2" data-auth="logout">Log out</button>`
+    : `<button type="button" class="btn btn-ghost !py-2" data-auth="login">Log in</button><button type="button" class="btn btn-primary !py-2" data-auth="signup">Sign up</button>`;
+  $("authDesktop").innerHTML = html; $("authMobile").innerHTML = html;
+}
+function setErr(id, msg){ $(id + "Err").textContent = msg || ""; $(id).setAttribute("aria-invalid", !!msg); }
+function clearErrs(){ ["authName","authEmail","authPw","authPw2"].forEach(i => setErr(i, "")); $("authMsg").textContent = ""; }
+
+function setMode(m){
+  authMode = m; clearErrs();
+  const su = m === "signup";
+  $("authTitle").textContent = su ? "Create account" : "Log in";
+  $("authSubmit").textContent = su ? "Create account" : "Log in";
+  $("authNameWrap").classList.toggle("hidden", !su);
+  $("authPw2Wrap").classList.toggle("hidden", !su);
+  $("authPw").autocomplete = su ? "new-password" : "current-password";
+  $("tabLogin").setAttribute("aria-pressed", !su);
+  $("tabSignup").setAttribute("aria-pressed", su);
+}
+function openAuth(mode = "login", note = ""){
+  $("authForm").reset();
+  ["authPw","authPw2"].forEach(i => $(i).type = "password");
+  $("authToggle").textContent = "Show"; $("authToggle").setAttribute("aria-pressed", "false");
+  setMode(mode); $("authNote").textContent = note;
+  authDlg.showModal();
+  (mode === "signup" ? $("authName") : $("authEmail")).focus();
+}
+function startSession(name, email){
+  store.set(SESSION_KEY, {name, email});
+  updateAuthUI();
+  const resume = pendingConfirm; pendingConfirm = false;
+  authDlg.close();
+  if (resume) $("confirmBtn").click(); // continue the booking the visitor started
+}
+function logout(){
+  try { localStorage.removeItem(SESSION_KEY); } catch {}
+  updateAuthUI(); $("confirmBox").classList.add("hidden");
+}
+
+$("authForm").addEventListener("submit", async e => {
+  e.preventDefault(); clearErrs();
+  const su = authMode === "signup";
+  const name = $("authName").value.trim(), email = $("authEmail").value.trim().toLowerCase();
+  const pw = $("authPw").value, pw2 = $("authPw2").value;
+  let ok = true;
+  if (su && (name.length < 2 || name.length > 40)){ setErr("authName", "Enter your name (2 to 40 characters)."); ok = false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ setErr("authEmail", "Enter a valid email address."); ok = false; }
+  if (!pw){ setErr("authPw", "Enter your password."); ok = false; }
+  else if (su && (pw.length < 8 || !/[A-Za-z]/.test(pw) || !/\d/.test(pw))){ setErr("authPw", "Use at least 8 characters, with a letter and a number."); ok = false; }
+  if (su && pw && pw !== pw2){ setErr("authPw2", "Passwords do not match."); ok = false; }
+  if (!ok){ authDlg.querySelector('[aria-invalid="true"]').focus(); return; }
+
+  const users = store.get(USERS_KEY, {}), hash = await hashPw(email + ":" + pw);
+  if (su){
+    if (users[email]){ setErr("authEmail", "An account with this email already exists. Log in instead."); return; }
+    users[email] = {name, hash};
+    if (!store.set(USERS_KEY, users)){ $("authMsg").textContent = "Could not save your account because browser storage is blocked."; return; }
+    startSession(name, email);
+  } else {
+    const u = users[email];
+    if (!u || u.hash !== hash){ $("authMsg").textContent = "Incorrect email or password."; return; }
+    startSession(u.name, email);
+  }
+});
+
+$("tabLogin").addEventListener("click", () => setMode("login"));
+$("tabSignup").addEventListener("click", () => setMode("signup"));
+$("authToggle").addEventListener("click", () => {
+  const show = $("authPw").type === "password";
+  ["authPw","authPw2"].forEach(i => $(i).type = show ? "text" : "password");
+  $("authToggle").textContent = show ? "Hide" : "Show";
+  $("authToggle").setAttribute("aria-pressed", show);
+  $("authToggle").setAttribute("aria-label", show ? "Hide password" : "Show password");
+});
+$("authClose").addEventListener("click", () => authDlg.close());
+authDlg.addEventListener("click", e => { if (e.target === authDlg) authDlg.close(); }); // click on backdrop
+authDlg.addEventListener("close", () => { pendingConfirm = false; });
+document.addEventListener("click", e => {          // nav buttons (desktop + mobile)
+  const b = e.target.closest("[data-auth]"); if (!b) return;
+  setMenu(false);
+  b.dataset.auth === "logout" ? logout() : openAuth(b.dataset.auth);
+});
+window.addEventListener("storage", updateAuthUI);  // keep tabs in sync
+
+/* ============================== INIT ============================== */
+updateAuthUI(); renderAgenda(); renderSummary(); refreshIcons();
+</script>
+</body>
+</html>
