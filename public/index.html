@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Source Note – Dataset Publisher Citation Platform</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+<header class="bg-navy text-white py-6 shadow">
+  <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
+    <h1 class="text-2xl font-bold">Source Note</h1>
+    <p class="text-sm opacity-80">Dataset Publisher Citation Platform</p>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 py-10 space-y-12">
+  <!-- Section 1 -->
+  <section>
+    <h2 class="text-3xl font-bold text-navy mb-2">Discover the Original Publisher</h2>
+    <p class="text-gray-600 mb-6">Learn how to trace public datasets back to their original publishers and create reliable source citations.</p>
+    <div class="bg-white rounded-2xl shadow p-6 max-w-md">
+      <h3 class="font-semibold text-lg mb-3">Sample Dataset Information</h3>
+      <ul class="space-y-1 text-sm">
+        <li><strong>Dataset Name:</strong> Attendance Demo</li>
+        <li><strong>Dataset Key:</strong> <code>attendance-demo</code></li>
+        <li><strong>Publisher:</strong> Sample Education Data Portal</li>
+        <li><strong>Dataset Type:</strong> Educational Dataset</li>
+        <li><strong>Status:</strong> Available for Citation</li>
+      </ul>
+      <p class="mt-4 text-sm text-gray-600">Identifying the original publisher ensures your citations are accurate, verifiable, and academically reliable.</p>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section>
+    <h2 class="text-3xl font-bold text-navy mb-2">How to Find the Correct Dataset Source</h2>
+    <ol class="list-decimal list-inside space-y-2 text-gray-700 mb-4">
+      <li>Open the original publisher's dataset page.</li>
+      <li>Copy the official HTTPS address from the browser.</li>
+      <li>Paste the address into the citation submission form.</li>
+    </ol>
+    <div class="bg-white rounded-2xl shadow p-6 max-w-md text-sm">
+      <p><strong>Dataset:</strong> Attendance Demo</p>
+      <p><strong>Publisher URL:</strong> <code>https://data.example.org/datasets/attendance-demo</code></p>
+      <p class="mt-2 text-gray-600">Submit the original publisher's page URL, not an unrelated search result or download link.</p>
+    </div>
+  </section>
+
+  <!-- Section 3: Form -->
+  <section>
+    <h2 class="text-3xl font-bold text-navy mb-4">Submit Your Dataset Source</h2>
+    <form id="citeForm" class="bg-white rounded-2xl shadow p-6 max-w-lg space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Dataset Key</label>
+        <input id="datasetKey" type="text" placeholder="Enter dataset key" class="w-full border rounded-lg px-3 py-2" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Publisher URL</label>
+        <input id="publisherUrl" type="url" placeholder="https://example.com/dataset" class="w-full border rounded-lg px-3 py-2" />
+      </div>
+      <button id="submitBtn" type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-medium flex items-center gap-2">
+        <span>Cite the dataset source</span>
+      </button>
+      <div id="formStatus" class="text-sm"></div>
+    </form>
+    <div id="receipt" class="hidden mt-4 bg-green-50 border border-green-200 rounded-2xl p-6 max-w-lg">
+      <h3 class="font-semibold text-green-700 mb-2">Citation Saved Successfully</h3>
+      <p id="receiptText" class="text-sm"></p>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section>
+    <h2 class="text-3xl font-bold text-navy mb-4">Analytics Dashboard</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="bg-white rounded-2xl shadow p-6">
+        <p class="text-sm text-gray-500">Total Saved Entries</p>
+        <p id="kpiTotal" class="text-3xl font-bold text-navy">-</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow p-6">
+        <p class="text-sm text-gray-500">Distinct Publisher URLs</p>
+        <p id="kpiDistinct" class="text-3xl font-bold text-navy">-</p>
+      </div>
+      <div class="bg-white rounded-2xl shadow p-6">
+        <p class="text-sm text-gray-500">Source Submissions Per Dataset</p>
+        <canvas id="chart" height="120"></canvas>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow p-6 overflow-x-auto">
+      <h3 class="font-semibold mb-3">Recent Submissions</h3>
+      <table class="w-full text-sm">
+        <thead class="text-left text-gray-500">
+          <tr><th class="py-2">ID</th><th>Dataset Key</th><th>Publisher URL</th><th>Created Date</th></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-navy text-white py-6 mt-10">
+  <div class="max-w-6xl mx-auto px-4 text-center text-sm">
+    Source Note – Dataset Publisher Citation Platform | Developer: HIMANSHU SHAHARE | Project ID: D13-010
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>
